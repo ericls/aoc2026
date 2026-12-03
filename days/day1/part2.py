@@ -9,9 +9,9 @@ print(
         mul,
         [
             int(item[0])
-            for item in Counter(get_input_lines()).most_common(
-                len(get_input_lines())
-            )[-3:]
+            for item in Counter(get_input_lines()).most_common(len(get_input_lines()))[
+                -3:
+            ]
         ],
     )
 )
