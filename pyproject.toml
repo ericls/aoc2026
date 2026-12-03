@@ -20,8 +20,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "black>=24.10.0,<25",
-    "isort>=5.13.2,<6",
+    "ruff>=0.17.6",
 ]
 
 [tool.uv]
@@ -31,5 +30,5 @@ package = false
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
-[tool.isort]
-profile = "black"
+[tool.ruff.lint]
+extend-select = ["I"]

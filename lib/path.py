@@ -1,18 +1,18 @@
 # courtesy of sciyoshi
 import heapq
 import math
-from typing import Any, ClassVar, Dict, NamedTuple
+from typing import Any, ClassVar, NamedTuple
 
 
 class Pt(NamedTuple("Pt", [("x", int), ("y", int)])):
-    N: ClassVar["Pt"]
-    NE: ClassVar["Pt"]
-    E: ClassVar["Pt"]
-    SE: ClassVar["Pt"]
-    S: ClassVar["Pt"]
-    SW: ClassVar["Pt"]
-    W: ClassVar["Pt"]
-    NW: ClassVar["Pt"]
+    N: ClassVar[Pt]
+    NE: ClassVar[Pt]
+    E: ClassVar[Pt]
+    SE: ClassVar[Pt]
+    S: ClassVar[Pt]
+    SW: ClassVar[Pt]
+    W: ClassVar[Pt]
+    NW: ClassVar[Pt]
 
     def __add__(self, other):
         return type(self)(self.x + other.x, self.y + other.y)
@@ -71,7 +71,7 @@ Pt.W = Pt(-1, 0)
 Pt.NW = Pt(-1, 1)
 
 
-class Grd(Dict[Pt, Any]):
+class Grd(dict[Pt, Any]):
     def __init__(self, w=None, h=None):
         if w is not None and h is not None:
             for x in range(w):
@@ -108,7 +108,7 @@ def astar_search(start, h_func, moves_func):
     # The cost of the best path to a state.
     path_cost = {start: 0}
     while frontier:
-        (f, s) = heapq.heappop(frontier)
+        (_f, s) = heapq.heappop(frontier)
         if h_func(s) == 0:
             return Path(previous, s)
         for s2 in moves_func(s):
@@ -117,7 +117,7 @@ def astar_search(start, h_func, moves_func):
                 heapq.heappush(frontier, (new_cost + h_func(s2), s2))
                 path_cost[s2] = new_cost
                 previous[s2] = s
-    return dict(fail=True, front=len(frontier), prev=len(previous))
+    return {"fail": True, "front": len(frontier), "prev": len(previous)}
 
 
 def Path(previous, s):
